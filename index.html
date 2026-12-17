@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="table">
+
+    <!-- Title, win/loss statistics and sound toggle -->
+    <header class="top">
+      <h1>Blackjack</h1>
+      <div class="stats" aria-label="Statistics">
+        <span>Wins <b id="wins">0</b></span>
+        <span>Losses <b id="losses">0</b></span>
+        <span>Pushes <b id="pushes">0</b></span>
+      </div>
+      <button id="soundBtn" class="ghost small" aria-pressed="true">Sound on</button>
+    </header>
+
+    <!-- Dealer -->
+    <section class="seat" aria-label="Dealer">
+      <div class="seat-head"><h2>Dealer</h2><span class="score" id="dealerScore">0</span></div>
+      <div class="hand" id="dealerHand"></div>
+    </section>
+
+    <!-- Status / result message -->
+    <p class="message" id="message" role="status" aria-live="polite">
+      <strong id="msgMain">Place your bet</strong>
+      <span id="msgSub">Pick your chips, then press Deal.</span>
+    </p>
+
+    <!-- Player -->
+    <section class="seat" aria-label="Player">
+      <div class="seat-head"><h2>You</h2><span class="score" id="playerScore">0</span></div>
+      <div class="hand" id="playerHand"></div>
+    </section>
+
+    <!-- Balance, betting and actions -->
+    <section class="panel">
+      <div class="money">
+        <div>Balance <b id="balance">1000</b></div>
+        <div>Bet <b id="bet">10</b></div>
+      </div>
+
+      <div class="chips" id="chips" aria-label="Bet chips">
+        <button class="chip" data-bet="10">10</button>
+        <button class="chip" data-bet="25">25</button>
+        <button class="chip" data-bet="50">50</button>
+        <button class="chip" data-bet="100">100</button>
+        <button class="ghost small" data-bet="clear">Clear</button>
+      </div>
+
+      <div class="actions">
+        <button id="dealBtn" class="primary">Deal</button>
+        <button id="hitBtn" class="ghost">Hit</button>
+        <button id="standBtn" class="ghost">Stand</button>
+        <button id="doubleBtn" class="ghost">Double down</button>
+        <button id="newBtn" class="ghost">New game</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
